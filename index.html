@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小羽筝-永恒之塔2 | 顶级个人工作室</title>
+    <style>
+        :root {
+            --accent: #b786ff; /* 魅紫 */
+            --accent-glow: #7042f8; /* 极光蓝 */
+            --text-white: #ffffff;
+            --glass-bg: rgba(10, 11, 20, 0.75);
+        }
+
+        /* 动画：呼吸灯发光 */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow); }
+            50% { text-shadow: 0 0 20px var(--accent), 0 0 35px var(--accent); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #02040a;
+            color: var(--text-white);
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 全屏模糊背景 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://gitee.com/sillysharkbebe/personal/raw/master/1403216.jpg') center/cover no-repeat;
+            filter: blur(15px) brightness(0.35); 
+            z-index: -1;
+            transform: scale(1.1);
+        }
+
+        /* Banner：取原图上半部天空 */
+        .banner {
+            width: 100%;
+            height: 450px;
+            background: url('https://gitee.com/sillysharkbebe/personal/raw/master/1403216.jpg') top center/cover no-repeat;
+            position: relative;
+            border-bottom: 2px solid var(--accent);
+            box-shadow: 0 5px 30px rgba(112, 66, 248, 0.4);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(transparent, rgba(2, 4, 10, 1));
+        }
+
+        /* 主播资料区 */
+        .profile-container {
+            max-width: 1100px;
+            margin: -100px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 40px var(--accent-glow);
+            transition: 0.5s;
+        }
+
+        .avatar:hover { transform: scale(1.05) rotate(3deg); }
+
+        .profile-info h1 {
+            font-size: 3rem;
+            margin: 20px 0 10px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s infinite;
+            font-weight: 900;
+        }
+
+        .profile-tag {
+            color: #a5b4fc;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            background: rgba(112, 66, 248, 0.1);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(112, 66, 248, 0.2);
+        }
+
+        /* 标题边框美化 */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 80px 0 40px;
+            color: var(--text-white);
+            letter-spacing: 4px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .video-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(183, 134, 255, 0.2);
+            backdrop-filter: blur(15px);
+            transition: 0.4s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(112, 66, 248, 0.2);
+        }
+
+        .video-thumb { width: 100%; height: 200px; background-size: cover; background-position: center; }
+
+        .video-meta { padding: 25px; font-size: 1.1rem; font-weight: bold; }
+
+        /* 服务卡片 */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(183, 134, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px 35px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            background: rgba(183, 134, 255, 0.05);
+            box-shadow: 0 0 40px rgba(112, 66, 248, 0.2);
+        }
+
+        .service-icon { font-size: 50px; margin-bottom: 20px; filter: drop-shadow(0 0 10px var(--accent)); }
+
+        .service-card h3 { color: var(--accent); font-size: 1.6rem; margin-top: 0; }
+
+        .service-features {
+            list-style: none; padding: 0; margin: 30px 0;
+            color: #d1d9e0; font-size: 1rem; text-align: left;
+            display: inline-block;
+        }
+
+        .service-features li { margin: 15px 0; display: flex; align-items: center; }
+        .service-features li::before { content: "✦"; color: var(--accent); margin-right: 10px; }
+
+        .btn-order {
+            display: block; width: 90%; margin: 25px auto 0;
+            padding: 16px 0; background: linear-gradient(90deg, #7042f8, #b786ff);
+            color: #fff; text-decoration: none; font-weight: bold;
+            border-radius: 50px; cursor: pointer; border: none; transition: 0.3s;
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .btn-order:hover { box-shadow: 0 0 30px var(--accent); transform: scale(1.05); }
+
+        /* 弹出层（Modal） */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            display: none; justify-content: center; align-items: center;
+            z-index: 9999; backdrop-filter: blur(15px);
+        }
+
+        .modal-card {
+            background: #0a0b14;
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            padding: 50px;
+            width: 380px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 60px rgba(112, 66, 248, 0.3);
+        }
+
+        .modal-card h2 { color: var(--accent); font-size: 2rem; margin-bottom: 30px; }
+
+        .contact-item {
+            background: rgba(255,255,255,0.03);
+            margin: 20px 0; padding: 20px; border-radius: 20px;
+            border: 1px solid rgba(183, 134, 255, 0.1);
+        }
+
+        .contact-item span { display: block; font-size: 0.9rem; color: #888; margin-bottom: 8px; }
+        .contact-item strong { font-size: 1.4rem; color: #fff; letter-spacing: 2px; }
+
+        .close-modal {
+            position: absolute; top: 20px; right: 25px;
+            font-size: 32px; color: #444; cursor: pointer;
+        }
+
+        footer {
+            text-align: center; padding: 80px 20px; color: #444; font-size: 0.9rem;
+            background: rgba(0,0,0,0.8); letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-card">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>联系小羽筝</h2>
+            <div class="contact-item">
+                <span>咨询电话 (手机同步)</span>
+                <strong>19382029452</strong>
+            </div>
+            <div class="contact-item">
+                <span>添加微信 (24h在线)</span>
+                <strong>xyz666okay</strong>
+            </div>
+            <button class="btn-order" onclick="closeModal()" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 20px;">返回网页</button>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-overlay"></div>
+    </div>
+
+    <div class="profile-container">
+        <img src="https://i1.hdslb.com/bfs/face/ce1b0f60f5b17314a51c4a769c49c7c475329e49.jpg@240w_240h_1c_1s_!web-avatar-search-user.webp" alt="小羽筝" class="avatar">
+        <div class="profile-info">
+            <h1>小羽筝-永恒之塔2</h1>
+            <p class="profile-tag">专业攻略 | 纯手工硬核个人工作室</p>
+        </div>
+    </div>
+
+    <h2 class="section-title"><span>最新视频动态</span></h2>
+    <div class="video-grid">
+        <a href="https://www.bilibili.com/video/BV1MTU4BVE7X/" class="video-card" target="_blank">
+            <div class="video-thumb" style="background-image: url('https://i0.hdslb.com/bfs/archive/a22a609598662d50382cec7b3c6198d3e7745f61.jpg@672w_378h_1c.webp');"></div>
+            <div class="video-meta"><p>【永恒之塔2】杀星45级万金油平滑组合</p></div>
+        </a>
+        <a href="https://www.bilibili.com/video/BV1K4SuB8ECU/" class="video-card" target="_blank">
+            <div class="video-thumb" style="background-image: url('https://i2.hdslb.com/bfs/archive/54bf60f1c4d966b0d8e073a29a05c91aba2a7bed.jpg@672w_378h_1c.webp');"></div>
+            <div class="video-meta"><p>【杀星攻略】前期30级技能加点思路与避坑指南</p></div>
+        </a>
+        <a href="https://www.bilibili.com/video/BV1K4SuB8ECU/" class="video-card" target="_blank">
+            <div class="video-thumb" style="background-image: url('https://i1.hdslb.com/bfs/archive/1e869b896f9912a6224f2789ed643ad013ac3e54.jpg@672w_378h_1c.webp');"></div>
+            <div class="video-meta"><p>【满级必看】全职业噩梦10难度速通技巧</p></div>
+        </a>
+    </div>
+
+    <h2 class="section-title"><span>代练咨询 · 专业定制</span></h2>
+    <div class="service-grid">
+        <div class="service-card">
+            <span class="service-icon">⚔️</span>
+            <h3>极速等级冲刺</h3>
+            <ul class="service-features">
+                <li>全人工在线练级，拒绝脚本</li>
+                <li>包含主线+使命任务全清</li>
+                <li>免费赠送当前等级极品图纸</li>
+            </ul>
+            <button class="btn-order" onclick="openModal()">立即咨询</button>
+        </div>
+        <div class="service-card" style="border-color: var(--accent);">
+            <span class="service-icon">💎</span>
+            <h3>高端副本定制</h3>
+            <ul class="service-features">
+                <li>噩梦/深渊/高难副本包过</li>
+                <li>指定掉落装备/材料代刷</li>
+                <li>支持远程演示/视频录像</li>
+            </ul>
+            <button class="btn-order" onclick="openModal()">立即咨询</button>
+        </div>
+        <div class="service-card">
+            <span class="service-icon">📜</span>
+            <h3>账号优化咨询</h3>
+            <ul class="service-features">
+                <li>全职业烙印/技能搭配指导</li>
+                <li>装备强化/属性收益最大化</li>
+                <li>PK/PVE输出循环教学</li>
+            </ul>
+            <button class="btn-order" onclick="openModal()">立即咨询</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 小羽筝-永恒之塔2 工作室 | 专注高端游戏体验</p>
+        <p>版权归原作者所有 | 本网页仅供代练咨询展示使用</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('contactModal');
+        function openModal() { modal.style.display = 'flex'; }
+        function closeModal() { modal.style.display = 'none'; }
+        window.onclick = function(event) { if (event.target == modal) { closeModal(); } }
+    </script>
+</body>
+</html>
